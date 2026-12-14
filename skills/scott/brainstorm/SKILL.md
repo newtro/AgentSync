@@ -20,7 +20,7 @@ written down here.
 
 `<state>` below means the host harness's own state directory, relative to the
 current working directory: `.claude/` when Claude Code is running this,
-`.Codex/` under Codex. Resolve it once at the start of the session and keep it;
+`.codex/` under Codex. Resolve it once at the start of the session and keep it;
 a paused brainstorm resumes under the harness whose directory holds its draft
 and transcript. If both exist, the one holding a draft for this brainstorm wins.
 
@@ -36,9 +36,8 @@ and transcript. If both exist, the one holding a draft for this brainstorm wins.
 - `WebSearch` / `WebFetch` → Codex's web search and open-page tools; read the
   source page, not the search snippet.
 - `$ARGUMENTS` → the text that came with the invocation.
-- Long `codex exec` calls → there is no shell timeout to raise; keep the
-  command's session and poll it. A yielded command is still running, not
-  failed.
+- Long `codex exec` calls → keep the command's session and poll it. A
+  yielded command is still running, not failed.
 
 ## Reference files
 
@@ -58,7 +57,9 @@ Read these when the step that needs them comes up, not up front:
 
 1. **Ask with `AskUserQuestion`.** It takes up to 4 questions per call, each
    with 2–4 options plus the free-text "Other" answer it adds automatically.
-   Structured questions keep answers unambiguous and easy to log.
+   Structured questions keep answers unambiguous and easy to log. If the tool
+   is unavailable on this surface, ask in chat with lettered options and
+   accept a free-text answer.
 2. **Match question batching to the phase.** In Seed, Discovery, and
    Exploration, put one question in each call, because each answer shapes the
    next question. In Expansion, the Flush-Out Loop, and plan review, batch up
@@ -79,10 +80,11 @@ Read these when the step that needs them comes up, not up front:
 8. **Keep the transcript current.** Append to `<state>/brainstorms/transcript.md`
    after every interaction, so an interrupted session loses nothing and the
    final plan can be checked against it.
-9. **Prefer rigor to speed.** The value of this skill is what it forces into
-   the open. A plan is done when the core surface is mapped, the coverage lenses
-   have been applied, and every behavioral decision has an acceptance
-   criterion; it is not done because the user is tired of questions.
+9. **Scale rigor to the depth tier.** The value of this skill is what it
+   forces into the open, and the depth tier (Phase 4.5, Step 2) sets how much.
+   A plan is done when the tier's lenses are applied and every behavioral
+   decision has an acceptance criterion. If the user wants to stop earlier,
+   record what was skipped under Open questions and stop.
 10. **Give every behavioral decision an acceptance criterion.** When a decision
     describes how the thing behaves (not a name or a preference), record a
     testable `Given / When / Then` criterion so the plan can be validated.
@@ -196,8 +198,8 @@ Goal: map the full functional surface, then drive every accepted concept
 through the Coverage Lenses so hidden sub-decisions are resolved and
 acceptance criteria exist before the plan is written.
 
-Run at least one full pass of Steps 1–5 every time, even when the brainstorm
-feels done. Earlier phases map the interesting parts of an idea, not its whole
+Run at least one pass of Steps 1–5, at the depth tier chosen in Step 2.
+Earlier phases map the interesting parts of an idea, not its whole
 surface, and most "we never thought about that" surprises during
 implementation trace back to a flow that was never mapped or a concept that
 was accepted without being examined.
@@ -249,17 +251,22 @@ records.md). If an answer contradicts an earlier decision or an existing
 mechanic, record the replacement and fix the conflicting notes. Expect scope to
 change; new concepts go back into the Surface Map and through the lenses.
 
-**Step 4 — Completeness critic.** Ask a critic for the top unresolved gaps,
-ambiguities, and contradictions that would block or mislead an implementer
-(dispatch and prompt in second-opinion.md: Codex when `codexMode` includes
-`review`, otherwise a fresh-context subagent). Resolve technical gaps yourself
-with recorded defaults; route real design decisions to the user in batches of
-up to 4; add acceptance criteria for any newly resolved behavior.
+**Step 4 — Completeness critic.** Ask a critic for every unresolved gap,
+ambiguity, and contradiction that would block or mislead an implementer, each
+with a severity of blocker, high, medium, or low (dispatch and prompt in second-opinion.md: Codex when `codexMode` includes
+`review`, otherwise a fresh-context subagent). Treat blocker and high gaps
+like Step 2's `blocker` and `important` items, and medium or low ones as
+`implementation-default` unless they change behavior the user would notice.
+Resolve technical gaps yourself with recorded defaults; route real design
+decisions to the user in batches of up to 4; add acceptance criteria for any
+newly resolved behavior.
 
 **Step 5 — Loop until dry.** Ask whether anything else needs flushing out
 ("Looks fully flushed out — move on" / "More to flush out"). Repeat Steps
-2–5 until the user says it is done and the critic reports no high-severity
-gaps, then go to Phase 4.6 (software) or Phase 5.
+2–5 until the user says it is done and the critic reports no blocker or high
+gaps, then go to Phase 4.6 (software) or Phase 5. If the user stops earlier
+(rule 9), record the skipped lenses and open gaps under Open questions and move
+on.
 
 ## Phase 4.6: Technical Proposal
 

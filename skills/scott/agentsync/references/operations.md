@@ -56,6 +56,13 @@ git -C ~/.skillmesh/repos/distribution status --short
 Confirm configured Git origins before pushing. Check the relevant GitHub
 workflow run rather than assuming a push was published.
 
+Claude Code loads each SkillMesh plugin from a versioned cache directory,
+`~/.claude/plugins/cache/skillmesh-stable/<plugin>/<version>/`. The plugin
+version is the provider revision (`<n>.0.0`), not the skill's logical version
+in `skill.json`. After a sync, confirm the new version directory exists, then
+start a new Claude Code session: a running session keeps the skill text it
+loaded at startup.
+
 ## Recovery
 
 Use `snapshot`, `rollback`, `restore`, `reenroll`, and `offboard` through the

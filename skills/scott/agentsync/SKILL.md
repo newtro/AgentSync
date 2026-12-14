@@ -19,7 +19,10 @@ Prefer the managed endpoint installation when it exists:
 - Scheduler log: `~/.skillmesh/scheduler.log`
 
 When authoring from another AgentSync checkout, confirm its Git origin before
-making changes. Never edit generated distribution artifacts by hand.
+making changes. Change skills only in the source repository: the source
+workflow generates and checksums the distribution artifacts, and endpoint sync
+treats a hand-edited installed copy as drift, sets it aside and restores the
+stable version, so the edit does not survive.
 
 ## Choose scope
 

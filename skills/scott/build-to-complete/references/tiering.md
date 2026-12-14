@@ -2,18 +2,9 @@
 
 The engine's biggest lever on cost is not which model answers the first prompt - it is which model each *role* runs at for the rest of the job. An untiered crew runs reviewers, verifiers, and validators at the same tier as executors and spends most of its budget on work that did not need the top model.
 
-## Published rates, per million tokens
+## Relative cost
 
-| Model | Model ID | Input | Output | Relative to Sonnet 5.5 |
-|---|---|---|---|---|
-| Fable 5.1 | `claude-fable-5-1` | $10 | $50 | 5× |
-| Opus 5.5 | `claude-opus-5-5` | $4 | $20 | 2× |
-| Sonnet 5.5 | `claude-sonnet-5-5` | $2 | $10 | — |
-| Haiku 4.5 | `claude-haiku-4-5` | $1 | $5 | 0.5× |
-
-Anthropic first-party API rates as of 2026-09-25. Check current pricing before relying on these numbers.
-
-Subscription plans meter consumption rather than dollars, but the relative weights track these ratios closely enough to plan against.
+Each step up the family (Haiku, Sonnet, Opus, Fable) costs roughly two or more times the one below it, per token. Subscription plans meter consumption rather than dollars, but the relative weights track the API rates closely enough to plan against. Check current rates with the `claude-api` skill or Anthropic's pricing page rather than relying on remembered numbers.
 
 ## Defaults and why
 
@@ -44,12 +35,14 @@ Setting `CLAUDE_CONFIG_DIR` to a second Claude profile runs workers against a di
 
 ## What a gated run actually costs
 
-One unit on 2026-09-17 - correcting a mail client that displayed SMTP envelope
-senders instead of `From:` headers - took five executor passes and five
-adversarial reviews, about 1.35M subagent tokens, to reach a clean verdict.
+One unit - correcting a mail client that displayed SMTP envelope senders
+instead of `From:` headers - took five executor passes and five adversarial
+reviews, over a million subagent tokens, to reach a clean verdict. That run
+predates the 2-round fix cap in SKILL.md Phase 4; today rounds past the second
+would need the user's go-ahead, and this run is why that check-in is worth it.
 
-The first pass passed every gate that is not a reviewer: typecheck clean, 1064
-tests green, build clean, and a confident report. It shipped a working phishing
+The first pass passed every gate that is not a reviewer: typecheck clean, the full
+test suite green, build clean, and a confident report. It shipped a working phishing
 surface - display names were sanitized, addresses were not, so an address
 carrying U+202E rendered as a different domain entirely. The test that claimed to
 cover it asserted on the database row and never rendered the component, so it

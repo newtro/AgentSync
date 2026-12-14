@@ -58,7 +58,9 @@ A Goldfish must start with **no conversation context**. Use one of these, at
 the reviewer tier, read-only:
 
 - **Claude Code:** the Agent tool with `subagent_type: "Plan"` (it has no
-  file-writing tools), as a new agent — never a fork or a resumed agent.
+  Edit or Write tools, but it still has Bash, so the prompt's read-only
+  instruction matters; confirm `git status` in the worktree is unchanged
+  afterwards), as a new agent — never a fork or a resumed agent.
 - **Codex or any host:** a separate CLI process, e.g.
   `codex exec --sandbox read-only --ephemeral --cd <integration worktree>
   --model <codex model> --output-last-message <answer file> - < <prompt

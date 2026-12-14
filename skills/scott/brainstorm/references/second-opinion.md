@@ -42,8 +42,10 @@ codex exec \
   - < "<state>/brainstorms/second-opinion-prompt.md"
 ```
 
-- Allow several minutes; give the shell call a long timeout (up to 10 minutes)
-  rather than treating a slow response as a failure.
+- Reviews can take many minutes, longer than the Bash tool's own timeout. In
+  Claude Code, run the command with `run_in_background` and wait for its exit
+  notification; under Codex as host, keep the command's session and poll it.
+  Judge failure by the exit code and the answer file, never by elapsed time.
 - Read the answer from the `--output-last-message` file. Both scratch files are
   overwritten on each call and deleted at cleanup.
 - A non-zero exit, an empty answer file, or an answer that ignores the
@@ -107,9 +109,10 @@ implementation plan. Read:
 - Draft (decisions, Surface Map, flush-out pass, acceptance criteria): {DRAFT_PATH}
 - Transcript (everything said in the session): {TRANSCRIPT_PATH}
 
-Using the Coverage Lenses below as your checklist, list the most important
-unresolved gaps, ambiguities, or contradictions that would block or mislead an
-implementer. Organize findings by lens. Pay particular attention to:
+Using the Coverage Lenses below as your checklist, list every
+unresolved gap, ambiguity, or contradiction that would block or mislead an
+implementer, each with a severity (blocker, high, medium, low). Organize
+findings by lens. Pay particular attention to:
 - Core functionality implied by the accepted concepts but missing from the Surface Map.
 - Edge and boundary cases: empty, zero, one, max, duplicate, simultaneous, out of order.
 - Failure modes: errors, timeouts, partial failure, conflicts, idempotency, retries, rollback.

@@ -36,7 +36,7 @@ Per-project configuration at `.claude/crew.json`. Everything is optional: `crew.
 | `parallel.maxWorkers` | Concurrent executors. Raise only if the machine and the provider's rate limits allow it; background agents die on 429s. |
 | `tiers` | Model per role. See `tiering.md`. |
 | `reviewers` | Review providers to prefer, in order. Detected from what is installed when absent. |
-| `outtake` | `branch`, `github-pr`, `none`, or an adapter name the caller understands. The engine never pushes on its own. |
+| `outtake` | `branch`, `github-pr`, `none`, or an adapter name the caller understands. `crew.mjs` itself never commits or pushes; the orchestrator does so only as SKILL.md Phase 6 allows (the user's and repository's standing instructions). |
 | `stateRoot` | Override the state directory. Default `~/.claude/crew/<repo-slug>/`, deliberately outside the project. |
 
 ## Inference

@@ -34,7 +34,9 @@ not be able to write.
   with its own pair of scratch files (`goldfish-<name>-prompt.md` /
   `goldfish-<name>.md`) so they can run in parallel.
 - Otherwise, use the host's own fresh agent. In Claude Code: the Agent tool
-  with `subagent_type: "Plan"` (it has no file-writing tools), as a new agent
+  with `subagent_type: "Plan"` (it has no Edit or Write tools, but it still has
+  Bash, so the prompt's read-only instruction matters; confirm `git status` is
+  unchanged afterwards), as a new agent
   per Goldfish — never a fork or a resumed agent. In Codex as host: the
   agent spawn with `fork_turns: "none"`, but only when the session's own
   permissions are already read-only, because the spawn has no per-agent
